@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FETEC 2025 | Feira de Tecnologias</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            purple: {
+                                50: '#f5f3ff',
+                                100: '#ede9fe',
+                                200: '#ddd6fe',
+                                300: '#c084fc',
+                                400: '#a855f7',
+                                500: '#8b5cf6',
+                                600: '#7c3aed',
+                                700: '#6d28d9',
+                                800: '#5b21b6',
+                                900: '#4c1d95',
+                                950: '#1e1135', // Roxo profundo
+                            },
+                            darkBg: '#0b061a', // Preto azulado ultra escuro
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-slow': 'float 10s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                        'pulse-jelly': 'pulseJelly 5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-20px) rotate(2deg)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 0.6, filter: 'drop-shadow(0 0 15px rgba(168, 85, 247, 0.4))' },
+                            '50%': { opacity: 1, filter: 'drop-shadow(0 0 30px rgba(168, 85, 247, 0.8))' },
+                        },
+                        pulseJelly: {
+                            '0%, 100%': { transform: 'scale(1) translateY(0)', borderRadius: '60% 40% 60% 40% / 40% 60% 40% 60%' },
+                            '50%': { transform: 'scale(1.05) translateY(-10px)', borderRadius: '50% 50% 50% 50% / 50% 50% 50% 50%' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos adicionais para efeitos neon e transição suave */
+        body {
+            transition: background-color 0.5s ease, color 0.3s ease;
+        }
+        .jelly-glow {
+            filter: drop-shadow(0 0 25px rgba(168, 85, 247, 0.6));
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(15, 10, 30, 0.1);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #8b5cf6;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #a855f7;
+        }
+        /* Efeito de água viva flutuante no fundo */
+        .bg-jelly-particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(168,85,247,0.4) 0%, rgba(139,92,246,0.1) 50%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="bg-brand-darkBg text-slate-100 dark:bg-brand-darkBg dark:text-slate-100 light:bg-slate-50 light:text-slate-900 font-sans custom-scrollbar overflow-x-hidden">
+
+    <!-- Fundo Dinâmico de Águas-Vivas (Partículas) -->
+    <div id="jelly-bg" class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+        <!-- As partículas animadas serão injetadas via JS para manter o dinamismo -->
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-brand-darkBg/80 dark:bg-brand-darkBg/80 light:bg-white/80 border-b border-brand-purple-900/30 dark:border-brand-purple-900/30 light:border-slate-200 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logotipo com Água-Viva -->
+                <div class="flex items-center gap-3">
+                    <div class="relative w-12 h-12 flex items-center justify-center bg-brand-purple-900/50 dark:bg-brand-purple-900/50 light:bg-brand-purple-100 rounded-xl border border-brand-purple-500/40">
+                        <!-- SVG da Água-viva Minimalista -->
+                        <svg class="w-8 h-8 text-brand-purple-400 animate-pulse-jelly" viewBox="0 0 100 100" fill="currentColor">
+                            <path d="M50,15 C25,15 15,35 15,55 C15,58 17,60 20,60 C23,60 25,58 25,55 C25,45 35,40 50,40 C65,40 75,45 75,55 C75,58 77,60 80,60 C83,60 85,58 85,55 C85,35 75,15 50,15 Z" />
+                            <path d="M30,55 C30,70 25,75 25,85 C25,88 27,90 30,90 C33,90 35,88 35,85 C35,78 40,73 40,55 Z" opacity="0.8"/>
+                            <path d="M50,45 C50,65 45,75 45,90 C45,93 47,95 50,95 C53,95 55,93 55,90 C55,78 60,73 60,45 Z" opacity="0.9"/>
+                            <path d="M70,55 C70,70 65,75 65,85 C65,88 67,90 70,90 C73,90 75,88 75,85 C75,78 80,73 80,55 Z" opacity="0.8"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-black tracking-wider bg-gradient-to-r from-brand-purple-300 via-brand-purple-400 to-indigo-400 bg-clip-text text-transparent">
+                            FETEC <span class="text-white dark:text-white light:text-brand-purple-900">2025</span>
+                        </span>
+                        <p class="text-[9px] uppercase tracking-widest text-brand-purple-300 font-bold">Feira de Tecnologias</p>
+                    </div>
+                </div>
+
+                <!-- Menu Desktop (Sem Palestrantes) -->
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="#inicio" class="text-sm font-medium hover:text-brand-purple-300 transition-colors py-2 px-3 rounded-lg hover:bg-brand-purple-950/20">Início</a>
+                    <a href="#sobre" class="text-sm font-medium hover:text-brand-purple-300 transition-colors py-2 px-3 rounded-lg hover:bg-brand-purple-950/20">Sobre</a>
+                    <a href="#programacao" class="text-sm font-medium hover:text-brand-purple-300 transition-colors py-2 px-3 rounded-lg hover:bg-brand-purple-950/20">Programação</a>
+                    <a href="#localizacao" class="text-sm font-medium hover:text-brand-purple-300 transition-colors py-2 px-3 rounded-lg hover:bg-brand-purple-950/20">Localização</a>
+                    <a href="#faq" class="text-sm font-medium hover:text-brand-purple-300 transition-colors py-2 px-3 rounded-lg hover:bg-brand-purple-950/20">FAQ</a>
+                </nav>
+
+                <!-- Botões de Ação e Alternador de Tema -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <!-- Alternador de Tema -->
+                    <button id="theme-toggle" class="p-2.5 rounded-full bg-brand-purple-950/50 dark:bg-brand-purple-950/50 light:bg-slate-100 border border-brand-purple-800/40 hover:border-brand-purple-400/80 transition-all text-brand-purple-300" aria-label="Alternar Tema">
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                        <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                    </button>
+                    <!-- Inscrição -->
+                    <a href="#inscricao" class="relative group overflow-hidden px-6 py-2.5 rounded-xl bg-gradient-to-r from-brand-purple-600 to-indigo-600 font-semibold text-white tracking-wide shadow-lg shadow-brand-purple-900/30 hover:shadow-brand-purple-500/50 transition-all duration-300">
+                        <span class="relative z-10 flex items-center gap-2">
+                            Inscrever-se <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-indigo-600 to-brand-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </a>
+                </div>
+
+                <!-- Botão de Menu Mobile -->
+                <div class="md:hidden flex items-center space-x-3">
+                    <button id="mobile-theme-toggle" class="p-2 rounded-full text-brand-purple-300">
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                        <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                    </button>
+                    <button id="menu-btn" class="p-2 rounded-lg text-brand-purple-300 focus:outline-none focus:ring-2 focus:ring-brand-purple-500">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Lateral/Suspenso (Sem Palestrantes) -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-brand-purple-900/30 bg-brand-darkBg/95 dark:bg-brand-darkBg/95 light:bg-white px-4 pt-2 pb-6 space-y-2 shadow-2xl">
+            <a href="#inicio" class="block py-3 px-4 rounded-xl hover:bg-brand-purple-900/20 font-medium">Início</a>
+            <a href="#sobre" class="block py-3 px-4 rounded-xl hover:bg-brand-purple-900/20 font-medium">Sobre</a>
+            <a href="#programacao" class="block py-3 px-4 rounded-xl hover:bg-brand-purple-900/20 font-medium">Programação</a>
+            <a href="#localizacao" class="block py-3 px-4 rounded-xl hover:bg-brand-purple-900/20 font-medium">Localização</a>
+            <a href="#faq" class="block py-3 px-4 rounded-xl hover:bg-brand-purple-900/20 font-medium">FAQ</a>
+            <div class="pt-4 px-4 border-t border-brand-purple-900/20">
+                <a href="#inscricao" class="w-full text-center block py-3 px-6 rounded-xl bg-gradient-to-r from-brand-purple-600 to-indigo-600 font-semibold text-white">
+                    Inscrever-se
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION (INÍCIO) -->
+    <section id="inicio" class="relative min-h-[90vh] flex items-center justify-center pt-8 pb-16 overflow-hidden z-10">
+        <!-- Elemento flutuante grande (Água Viva Neon Esquerda) -->
+        <div class="absolute -left-20 top-20 w-80 h-80 opacity-20 dark:opacity-35 light:opacity-10 pointer-events-none animate-float jelly-glow">
+            <svg class="w-full h-full text-brand-purple-500" viewBox="0 0 100 100" fill="currentColor">
+                <path d="M50,10 C20,10 10,35 10,60 C10,63 12,65 15,65 C18,65 20,63 20,60 C20,40 30,35 50,35 C70,35 80,40 80,60 C80,63 82,65 85,65 C88,65 90,63 90,60 C90,35 80,10 50,10 Z" />
+                <path d="M25,60 C25,80 18,85 18,98 C18,99 20,100 22,100 C25,100 27,98 27,95 C27,85 32,80 32,60 Z" opacity="0.7"/>
+                <path d="M38,60 C38,82 32,87 32,100 C32,101 34,102 36,102 C39,102 41,100 41,97 C41,87 46,82 46,60 Z" opacity="0.6"/>
+                <path d="M50,55 C50,85 45,95 45,105 C45,107 47,109 50,109 C53,109 55,107 55,105 C55,95 60,85 60,55 Z" opacity="0.9"/>
+                <path d="M62,60 C62,82 68,87 68,100 C68,101 66,102 64,102 C61,102 59,100 59,97 C59,87 54,82 54,60 Z" opacity="0.6"/>
+                <path d="M75,60 C75,80 82,85 82,98 C82,99 80,100 78,100 C75,100 73,98 73,95 C73,85 68,80 68,60 Z" opacity="0.7"/>
+            </svg>
+        </div>
+
+        <!-- Elemento flutuante médio (Água Viva Neon Direita) -->
+        <div class="absolute -right-16 bottom-12 w-64 h-64 opacity-20 dark:opacity-30 light:opacity-10 pointer-events-none animate-float-slow jelly-glow">
+            <svg class="w-full h-full text-brand-purple-400" viewBox="0 0 100 100" fill="currentColor">
+                <path d="M50,15 C25,15 15,35 15,55 C15,58 17,60 20,60 C23,60 25,58 25,55 C25,45 35,40 50,40 C65,40 75,45 75,55 C75,58 77,60 80,60 C83,60 85,58 85,55 C85,35 75,15 50,15 Z" />
+                <path d="M30,55 C30,70 25,75 25,85 C25,88 30,90 32,85 C35,78 40,73 40,55 Z" opacity="0.8"/>
+                <path d="M50,45 C50,65 45,75 45,90 C45,93 50,95 52,90 C55,78 60,73 60,45 Z" opacity="0.9"/>
+                <path d="M70,55 C70,70 65,75 65,85 C65,88 70,90 72,85 C75,78 80,73 80,55 Z" opacity="0.8"/>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-20">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-purple-950/80 dark:bg-brand-purple-950/80 light:bg-brand-purple-100 border border-brand-purple-500/30 mb-8 text-brand-purple-300 font-semibold tracking-wide text-xs sm:text-sm animate-pulse-glow">
+                <span class="w-2 h-2 rounded-full bg-green-400 animate-ping"></span>
+                Inscrições Abertas - FETEC Darcy Ribeiro
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-8">
+                <span class="block text-white dark:text-white light:text-slate-900 mb-2">Mergulhe no Futuro da</span>
+                <span class="bg-gradient-to-r from-brand-purple-400 via-purple-500 to-indigo-400 bg-clip-text text-transparent jelly-glow">
+                    Ciência & Tecnologia
+                </span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-base sm:text-xl text-slate-300 dark:text-slate-300 light:text-slate-600 mb-10 leading-relaxed">
+                A FETEC 2025 reúne mentes inovadoras, projetos revolucionários e as últimas tendências do mundo digital num ecossistema de aprendizagem único.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#inscricao" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-brand-purple-600 to-indigo-600 font-bold text-white tracking-wider shadow-lg hover:shadow-brand-purple-500/60 transition-all transform hover:-translate-y-1">
+                    Garantir Minha Vaga
+                </a>
+                <a href="#sobre" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-brand-purple-950/40 dark:bg-brand-purple-950/40 light:bg-slate-200 text-brand-purple-300 dark:text-brand-purple-300 light:text-brand-purple-800 font-bold border border-brand-purple-500/30 hover:border-brand-purple-400 transition-all flex items-center justify-center gap-2">
+                    Descobrir Mais <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                </a>
+            </div>
+
+            <!-- Stats/Informações rápidas -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mt-20 border-t border-brand-purple-900/30 pt-10">
+                <div class="p-4 rounded-2xl bg-brand-purple-950/20 dark:bg-brand-purple-950/20 light:bg-white border border-brand-purple-900/20 dark:border-brand-purple-900/20 light:border-slate-200">
+                    <span class="block text-3xl sm:text-4xl font-extrabold text-brand-purple-400">30+</span>
+                    <span class="text-xs sm:text-sm text-slate-400">Palestrantes</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-brand-purple-950/20 dark:bg-brand-purple-950/20 light:bg-white border border-brand-purple-900/20 dark:border-brand-purple-900/20 light:border-slate-200">
+                    <span class="block text-3xl sm:text-4xl font-extrabold text-brand-purple-400">100+</span>
+                    <span class="text-xs sm:text-sm text-slate-400">Projetos Expostos</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-brand-purple-950/20 dark:bg-brand-purple-950/20 light:bg-white border border-brand-purple-900/20 dark:border-brand-purple-900/20 light:border-slate-200">
+                    <span class="block text-3xl sm:text-4xl font-extrabold text-brand-purple-400">5 dias</span>
+                    <span class="text-xs sm:text-sm text-slate-400">De Evento</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-brand-purple-950/20 dark:bg-brand-purple-950/20 light:bg-white border border-brand-purple-900/20 dark:border-brand-purple-900/20 light:border-slate-200">
+                    <span class="block text-3xl sm:text-4xl font-extrabold text-brand-purple-400">Gratuito</span>
+                    <span class="text-xs sm:text-sm text-slate-400">Acesso Livre</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE O EVENTO & VÍDEO -->
+    <section id="sobre" class="py-20 relative z-10 bg-brand-purple-950/10 dark:bg-brand-purple-950/10 light:bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Informações e Texto -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-brand-purple-400 font-bold tracking-widest text-sm uppercase">Conectando Ideias</span>
+                    <h2 class="text-3xl sm:text-5xl font-black text-white dark:text-white light:text-slate-900 leading-tight">
+                        O que é a <br><span class="text-brand-purple-400">FETEC Darcy Ribeiro</span>?
+                    </h2>
+                    <p class="text-slate-300 dark:text-slate-300 light:text-slate-600 leading-relaxed text-lg">
+                        A FETEC é a maior mostra científica da região. O nosso objetivo é impulsionar o talento jovem através da tecnologia e incentivar a criação científica desde as primeiras etapas da educação académica.
+                    </p>
+                    <p class="text-slate-400 dark:text-slate-400 light:text-slate-500 leading-relaxed">
+                        Neste ano de 2025, inspirados pelas profundezas do oceano e pelo dinamismo das águas-vivas, queremos trazer à superfície ideias que brilham e criam novas correntes no ecossistema tecnológico.
+                    </p>
+                    <div class="pt-4 flex gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="p-3 rounded-xl bg-brand-purple-900/30 border border-brand-purple-500/20 text-brand-purple-400">
+                                <i data-lucide="award" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Premiações</h4>
+                                <p class="text-xs text-slate-400">Troféus e bolsas científicas</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="p-3 rounded-xl bg-brand-purple-900/30 border border-brand-purple-500/20 text-brand-purple-400">
+                                <i data-lucide="users" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Mentoria</h4>
+                                <p class="text-xs text-slate-400">Suporte de peritos da indústria</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Espaço para Vídeo (Slot Exclusivo) -->
+                <div class="lg:col-span-7">
+                    <div class="relative group rounded-3xl overflow-hidden bg-brand-purple-950/40 border-2 border-brand-purple-500/30 p-1 backdrop-blur-sm shadow-2xl shadow-brand-purple-950/50">
+                        <div class="aspect-video w-full rounded-2xl overflow-hidden relative bg-black flex items-center justify-center">
+                            <!-- Placeholder ou Vídeo Real com Fallback -->
+                            <iframe 
+                                class="absolute inset-0 w-full h-full object-cover" 
+                                src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                title="Apresentação FETEC" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                allowfullscreen
+                                onerror="this.style.display='none'; document.getElementById('video-placeholder').style.display='flex';">
+                            </iframe>
+                            
+                            <!-- Fallback elegante caso o frame falhe -->
+                            <div id="video-placeholder" class="hidden absolute inset-0 flex-col items-center justify-center bg-gradient-to-br from-brand-darkBg via-brand-purple-950 to-indigo-950 p-6 text-center">
+                                <div class="w-20 h-20 rounded-full bg-brand-purple-600/30 flex items-center justify-center border border-brand-purple-500 text-brand-purple-300 animate-pulse-glow mb-4 cursor-pointer">
+                                    <i data-lucide="play" class="w-10 h-10 fill-current"></i>
+                                </div>
+                                <h3 class="font-bold text-xl mb-1">Vídeo Oficial da FETEC 2025</h3>
+                                <p class="text-xs text-slate-400 max-w-sm">Assista e veja os detalhes, a nossa história e o que preparamos para esta edição imperdível.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRAMAÇÃO -->
+    <section id="programacao" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-purple-400 font-bold uppercase tracking-wider text-sm">Cronograma do Evento</span>
+                <h2 class="text-3xl sm:text-5xl font-black mt-2 text-white dark:text-white light:text-slate-900">Programação Principal</h2>
+                <p class="text-slate-400 mt-4 text-base sm:text-lg">Fique a par de todas as conferências, workshops e fases competitivas ao longo do evento.</p>
+            </div>
+
+            <!-- Navegação de Dias -->
+            <div class="flex justify-center gap-3 mb-12 flex-wrap">
+                <button onclick="switchTab('dia1')" class="tab-btn px-6 py-3 rounded-xl font-bold border transition-all text-sm bg-brand-purple-600 text-white border-brand-purple-500 shadow-lg shadow-brand-purple-500/20" id="btn-dia1">
+                    Dia 1 (Abertura)
+                </button>
+                <button onclick="switchTab('dia2')" class="tab-btn px-6 py-3 rounded-xl font-bold border border-brand-purple-900/50 hover:border-brand-purple-500 text-slate-300 transition-all text-sm bg-brand-purple-950/20" id="btn-dia2">
+                    Dia 2 (Workshops)
+                </button>
+                <button onclick="switchTab('dia3')" class="tab-btn px-6 py-3 rounded-xl font-bold border border-brand-purple-900/50 hover:border-brand-purple-500 text-slate-300 transition-all text-sm bg-brand-purple-950/20" id="btn-dia3">
+                    Dia 3 (Exposição)
+                </button>
+            </div>
+
+            <!-- Conteúdo dos Dias -->
+            <div class="max-w-4xl mx-auto space-y-6">
+                <!-- Dia 1 -->
+                <div id="panel-dia1" class="tab-panel space-y-4">
+                    <div class="p-6 rounded-2xl bg-brand-purple-950/30 dark:bg-brand-purple-950/30 light:bg-white border border-brand-purple-900/20 dark:border-brand-purple-900/20 light:border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <span class="text-brand-purple-400 font-extrabold text-lg mt-1 w-16">09:00</span>
+                            <div>
+                                <h3 class="font-bold text-lg">Cerimónia de Abertura</h3>
+                                <p class="text-sm text-slate-400">Inauguração oficial da FETEC 2025 com o conselho científico.</p>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-purple-900/40 border border-brand-purple-500/30 text-brand-purple-300 self-start md:self-auto">Palco Principal</span>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-brand-purple-950/30 dark:bg-brand-purple-950/30 light:bg-white border border-brand-purple-900/20 dark:border-brand-purple-900/20 light:border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <span class="text-brand-purple-400 font-extrabold text-lg mt-1 w-16">14:00</span>
+                            <div>
+                                <h3 class="font-bold text-lg">Palestra Magna: O Futuro da Computação Quântica</h3>
+                                <p class="text-sm text-slate-400">Como a ciência moderna está a redefinir a velocidade de processamento de dados.</p>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-purple-900/40 border border-brand-purple-500/30 text-brand-purple-300 self-start md:self-auto">Auditorium</span>
+                    </div>
+                </div>
+
+                <!-- Dia 2 -->
+                <div id="panel-dia2" class="tab-panel hidden space-y-4">
+                    <div class="p-6 rounded-2xl bg-brand-purple-950/30 dark:bg-brand-purple-950/30 light:bg-white border border-brand-purple-900/20 dark:border-brand-purple-900/20 light:border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <span class="text-brand-purple-400 font-extrabold text-lg mt-1 w-16">10:00</span>
+                            <div>
+                                <h3 class="font-bold text-lg">Workshop de Inteligência Artificial Generativa</h3>
+                                <p class="text-sm text-slate-400">Treino prático para construir pequenos modelos cognitivos locais.</p>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-purple-900/40 border border-brand-purple-500/30 text-brand-purple-300 self-start md:self-auto">Laboratório</span>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-brand-purple-950/30 dark:bg-brand-purple-950/30 light:bg-white border border-brand-purple-900/20 dark:border-brand-purple-900/20 light:border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <span class="text-brand-purple-400 font-extrabold text-lg mt-1 w-16">15:00</span>
+                            <div>
+                                <h3 class="font-bold text-lg">Mesa Redonda: Sustentabilidade e Ecossistemas Digitais</h3>
+                                <p class="text-sm text-slate-400">O impacto dos data centers modernos na natureza e as suas soluções verdes.</p>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-purple-900/40 border border-brand-purple-500/30 text-brand-purple-300 self-start md:self-auto">Sala VIP</span>
+                    </div>
+                </div>
+
+                <!-- Dia 3 -->
+                <div id="panel-dia3" class="tab-panel hidden space-y-4">
+                    <div class="p-6 rounded-2xl bg-brand-purple-950/30 dark:bg-brand-purple-950/30 light:bg-white border border-brand-purple-900/20 dark:border-brand-purple-900/20 light:border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <span class="text-brand-purple-400 font-extrabold text-lg mt-1 w-16">08:00</span>
+                            <div>
+                                <h3 class="font-bold text-lg">Início da Exposição Aberta de Projetos</h3>
+                                <p class="text-sm text-slate-400">Visitação pública aos mais de 100 stands tecnológicos com projetos inovadores.</p>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-purple-900/40 border border-brand-purple-500/30 text-brand-purple-300 self-start md:self-auto">Área de Exposições</span>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-brand-purple-950/30 dark:bg-brand-purple-950/30 light:bg-white border border-brand-purple-900/20 dark:border-brand-purple-900/20 light:border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <span class="text-brand-purple-400 font-extrabold text-lg mt-1 w-16">16:00</span>
+                            <div>
+                                <h3 class="font-bold text-lg">Grande Painel de Jurados</h3>
+                                <p class="text-sm text-slate-400">Avaliação técnica final dos três projetos finalistas por doutores universitários.</p>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-purple-900/40 border border-brand-purple-500/30 text-brand-purple-300 self-start md:self-auto">Palco Principal</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCALIZAÇÃO & MAPA -->
+    <section id="localizacao" class="py-20 relative z-10 bg-brand-purple-950/10 dark:bg-brand-purple-950/10 light:bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Informações e Rotas -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-brand-purple-400 font-bold uppercase tracking-wider text-sm">Pronto para a visita</span>
+                    <h2 class="text-3xl sm:text-5xl font-black text-white dark:text-white light:text-slate-900">Onde Acontece?</h2>
+                    <p class="text-slate-300 dark:text-slate-300 light:text-slate-600 text-lg leading-relaxed">
+                        A FETEC 2025 será realizada no coração tecnológico do campus Darcy Ribeiro. Um ambiente totalmente acessível e climatizado para acolodar toda a inovação que o espera.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="p-3 rounded-xl bg-brand-purple-900/20 text-brand-purple-400 mt-1">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Endereço Principal</h4>
+                                <p class="text-sm text-slate-400">Campus Universitário Darcy Ribeiro, Pavilhão Central, Bloco B</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="p-3 rounded-xl bg-brand-purple-900/20 text-brand-purple-400 mt-1">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Horário de Funcionamento</h4>
+                                <p class="text-sm text-slate-400">Segunda a Sexta, das 08:00h às 18:00h</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://maps.google.com" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-purple-950/60 dark:bg-brand-purple-950/60 light:bg-slate-200 border border-brand-purple-500/30 font-semibold text-brand-purple-300 dark:text-brand-purple-300 light:text-brand-purple-800 hover:border-brand-purple-400 transition-all">
+                        Abrir com o Google Maps <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Espaço de Mapa Integrado (Slot de Mapa Otimizado) -->
+                <div class="lg:col-span-7">
+                    <div class="relative group rounded-3xl overflow-hidden bg-brand-purple-950/40 border-2 border-brand-purple-500/30 p-1 backdrop-blur-sm shadow-2xl">
+                        <div class="aspect-video sm:aspect-[4/3] lg:aspect-video w-full rounded-2xl overflow-hidden bg-slate-900 relative">
+                            <!-- Mapa Integrado (Google Maps Embed) -->
+                            <iframe 
+                                class="absolute inset-0 w-full h-full border-0 grayscale invert-[0.9] contrast-[1.2] opacity-85"
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3839.8143924713837!2d-47.873289025064564!3d-15.760983184877395!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1m3!1s0x935a3962b80302c3%3A0xe54e2fe3e4d8fb85!2sUniversidade%20de%20Bras%C3%ADlia!5e0!3m2!1spt-PT!2spt!4v1700000000000!5m2!1spt-PT!2spt" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- INSCRIÇÃO FORMULÁRIO -->
+    <section id="inscricao" class="py-20 relative z-10 bg-gradient-to-b from-transparent to-brand-darkBg/90">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <div class="relative rounded-3xl overflow-hidden p-8 sm:p-12 bg-gradient-to-br from-brand-purple-950/80 to-brand-darkBg border border-brand-purple-500/40 backdrop-blur-md shadow-2xl">
+                <!-- Água-viva decorativa flutuando dentro do form card -->
+                <div class="absolute -right-10 -bottom-10 w-44 h-44 text-brand-purple-500/20 pointer-events-none animate-pulse-jelly">
+                    <svg class="w-full h-full" viewBox="0 0 100 100" fill="currentColor">
+                        <path d="M50,15 C25,15 15,35 15,55 C15,58 17,60 20,60 C23,60 25,58 25,55 C25,45 35,40 50,40 C65,40 75,45 75,55 C75,58 77,60 80,60 C83,60 85,58 85,55 C85,35 75,15 50,15 Z" />
+                        <path d="M30,55 C30,70 25,75 25,85 C25,88 30,90 32,85 C35,78 40,73 40,55 Z" opacity="0.8"/>
+                        <path d="M50,45 C50,65 45,75 45,90 C45,93 50,95 52,90 C55,78 60,73 60,45 Z" opacity="0.9"/>
+                        <path d="M70,55 C70,70 65,75 65,85 C65,88 70,90 72,85 C75,78 80,73 80,55 Z" opacity="0.8"/>
+                    </svg>
+                </div>
+
+                <div class="text-center space-y-4 mb-8">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Inscreva-se Agora</h2>
+                    <p class="text-sm sm:text-base text-slate-300">Vagas limitadas para emissão de certificados oficiais de participação acadêmica.</p>
+                </div>
+
+                <form id="form-inscricao" class="space-y-5 relative z-10" onsubmit="handleInscricao(event)">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-brand-purple-300" for="name">Nome Completo</label>
+                            <input required id="name" type="text" placeholder="Escreva o seu nome" class="w-full px-4 py-3 rounded-xl bg-brand-darkBg/60 border border-brand-purple-900/50 text-white placeholder-slate-500 focus:outline-none focus:border-brand-purple-400 focus:ring-1 focus:ring-brand-purple-400 transition-all">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-brand-purple-300" for="email">Correio Eletrónico</label>
+                            <input required id="email" type="email" placeholder="exemplo@dominio.com" class="w-full px-4 py-3 rounded-xl bg-brand-darkBg/60 border border-brand-purple-900/50 text-white placeholder-slate-500 focus:outline-none focus:border-brand-purple-400 focus:ring-1 focus:ring-brand-purple-400 transition-all">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-brand-purple-300" for="institution">Instituição</label>
+                            <input required id="institution" type="text" placeholder="Ex: Darcy Ribeiro / UnB" class="w-full px-4 py-3 rounded-xl bg-brand-darkBg/60 border border-brand-purple-900/50 text-white placeholder-slate-500 focus:outline-none focus:border-brand-purple-400 focus:ring-1 focus:ring-brand-purple-400 transition-all">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-brand-purple-300" for="role">Tipo de Participação</label>
+                            <select id="role" class="w-full px-4 py-3 rounded-xl bg-brand-darkBg/60 border border-brand-purple-900/50 text-white focus:outline-none focus:border-brand-purple-400 focus:ring-1 focus:ring-brand-purple-400 transition-all">
+                                <option class="text-slate-900" value="ouvinte">Apenas Ouvinte / Visitante</option>
+                                <option class="text-slate-900" value="expositor">Apresentar Projeto Científico</option>
+                                <option class="text-slate-900" value="voluntario">Voluntariado na Organização</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-purple-600 to-indigo-600 font-bold text-white tracking-widest shadow-lg shadow-brand-purple-600/30 hover:shadow-brand-purple-500/50 hover:from-brand-purple-500 hover:to-indigo-500 transition-all">
+                            Confirmar Inscrição Gratuita
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Toast de Confirmação -->
+                <div id="toast" class="hidden mt-6 p-4 rounded-xl bg-green-500/15 border border-green-500/40 text-green-300 text-center font-medium animate-pulse">
+                    🚀 Inscrição enviada com sucesso! Verifique seu correio eletrónico em breve.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ (PERGUNTAS FREQUENTES) -->
+    <section id="faq" class="py-20 relative z-10 bg-brand-purple-950/10 dark:bg-brand-purple-950/10 light:bg-slate-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-purple-400 font-bold uppercase tracking-wider text-sm">Tire suas dúvidas</span>
+                <h2 class="text-3xl sm:text-5xl font-black mt-2 text-white dark:text-white light:text-slate-900">Perguntas Frequentes</h2>
+                <p class="text-slate-400 mt-4">Precisa de ajuda rápida? Consulte abaixo as perguntas mais frequentes sobre o evento.</p>
+            </div>
+
+            <!-- Accordion FAQ -->
+            <div class="space-y-4">
+                <!-- Pergunta 1 -->
+                <div class="rounded-2xl border border-brand-purple-900/30 dark:border-brand-purple-900/30 light:border-slate-200 bg-brand-purple-950/20 dark:bg-brand-purple-950/20 light:bg-white overflow-hidden transition-all duration-300">
+                    <button onclick="toggleFaq(1)" class="w-full px-6 py-5 flex items-center justify-between text-left font-semibold text-lg text-white dark:text-white light:text-slate-950">
+                        <span>O evento é mesmo totalmente gratuito?</span>
+                        <i id="faq-icon-1" data-lucide="chevron-down" class="w-5 h-5 text-brand-purple-400 transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-1" class="hidden px-6 pb-5 text-slate-300 dark:text-slate-300 light:text-slate-600 text-sm leading-relaxed border-t border-brand-purple-900/25">
+                        Sim! A FETEC 2025 é inteiramente organizada por meio de fundos de incentivo à ciência e parcerias privadas, garantindo que todo o público assista livremente a palestras e exposições sem custos.
+                    </div>
+                </div>
+
+                <!-- Pergunta 2 -->
+                <div class="rounded-2xl border border-brand-purple-900/30 dark:border-brand-purple-900/30 light:border-slate-200 bg-brand-purple-950/20 dark:bg-brand-purple-950/20 light:bg-white overflow-hidden transition-all duration-300">
+                    <button onclick="toggleFaq(2)" class="w-full px-6 py-5 flex items-center justify-between text-left font-semibold text-lg text-white dark:text-white light:text-slate-950">
+                        <span>Como funcionará a entrega do certificado?</span>
+                        <i id="faq-icon-2" data-lucide="chevron-down" class="w-5 h-5 text-brand-purple-400 transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-2" class="hidden px-6 pb-5 text-slate-300 dark:text-slate-300 light:text-slate-600 text-sm leading-relaxed border-t border-brand-purple-900/25">
+                        Os certificados com horas curriculares complementares serão enviados via e-mail num prazo máximo de 15 dias após o encerramento do evento, com base nas presenças registadas através do formulário e de códigos QR ao longo dos dias.
+                    </div>
+                </div>
+
+                <!-- Pergunta 3 -->
+                <div class="rounded-2xl border border-brand-purple-900/30 dark:border-brand-purple-900/30 light:border-slate-200 bg-brand-purple-950/20 dark:bg-brand-purple-950/20 light:bg-white overflow-hidden transition-all duration-300">
+                    <button onclick="toggleFaq(3)" class="w-full px-6 py-5 flex items-center justify-between text-left font-semibold text-lg text-white dark:text-white light:text-slate-950">
+                        <span>Ainda posso candidatar um projeto escolar?</span>
+                        <i id="faq-icon-3" data-lucide="chevron-down" class="w-5 h-5 text-brand-purple-400 transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-3" class="hidden px-6 pb-5 text-slate-300 dark:text-slate-300 light:text-slate-600 text-sm leading-relaxed border-t border-brand-purple-900/25">
+                        As candidaturas de trabalhos científicos decorrem até ao fim deste mês. Se desejar expor o projeto do seu colégio ou universidade, por favor selecione a opção "Apresentar Projeto" no formulário acima.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ (FOOTER) -->
+    <footer class="bg-brand-darkBg border-t border-brand-purple-900/30 py-12 relative z-10 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                
+                <!-- Informações e Logotipo -->
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 flex items-center justify-center bg-brand-purple-900/40 rounded-xl border border-brand-purple-500/30 text-brand-purple-400">
+                            <svg class="w-6 h-6 animate-pulse-jelly" viewBox="0 0 100 100" fill="currentColor">
+                                <path d="M50,15 C25,15 15,35 15,55 C15,58 17,60 20,60 C23,60 25,58 25,55 C25,45 35,40 50,40 C65,40 75,45 75,55 C75,58 77,60 80,60 C83,60 85,58 85,55 C85,35 75,15 50,15 Z" />
+                                <path d="M30,55 C30,70 25,75 25,85 C25,88 35,90 35,85 C35,78 40,73 40,55 Z" opacity="0.8"/>
+                                <path d="M50,45 C50,65 45,75 45,90 C45,93 50,95 52,90 C55,78 60,73 60,45 Z" opacity="0.9"/>
+                                <path d="M70,55 C70,70 65,75 65,85 C65,88 75,90 75,85 C75,78 80,73 80,55 Z" opacity="0.8"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-bold bg-gradient-to-r from-brand-purple-300 to-indigo-400 bg-clip-text text-transparent">FETEC 2025</span>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-sm leading-relaxed">
+                        Explorando horizontes digitais e incentivando mentes inovadoras a construírem hoje o nosso amanhã.
+                    </p>
+                </div>
+
+                <!-- Links Rápidos -->
+                <div>
+                    <h3 class="font-bold text-lg mb-4 text-white dark:text-white light:text-slate-900">Navegação</h3>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#inicio" class="hover:text-brand-purple-400 transition-colors">Início</a></li>
+                        <li><a href="#sobre" class="hover:text-brand-purple-400 transition-colors">Sobre o Evento</a></li>
+                        <li><a href="#programacao" class="hover:text-brand-purple-400 transition-colors">Programação</a></li>
+                        <li><a href="#localizacao" class="hover:text-brand-purple-400 transition-colors">Localização</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contacto e Redes -->
+                <div>
+                    <h3 class="font-bold text-lg mb-4 text-white dark:text-white light:text-slate-900">Contacto</h3>
+                    <p class="text-sm text-slate-400 mb-4">secretaria@fetecdarcy.edu</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="p-2 rounded-xl bg-brand-purple-950/40 hover:bg-brand-purple-500/30 text-brand-purple-300 transition-all border border-brand-purple-900/30" aria-label="Facebook">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="p-2 rounded-xl bg-brand-purple-950/40 hover:bg-brand-purple-500/30 text-brand-purple-300 transition-all border border-brand-purple-900/30" aria-label="Instagram">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="p-2 rounded-xl bg-brand-purple-950/40 hover:bg-brand-purple-500/30 text-brand-purple-300 transition-all border border-brand-purple-900/30" aria-label="Linkedin">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Direitos de Autor -->
+            <div class="pt-8 border-t border-brand-purple-900/20 text-center text-xs text-slate-500">
+                <p>&copy; 2025 FETEC Darcy Ribeiro. Todos os direitos reservados. Design inspirado pelo ecossistema marinho.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts Operacionais (Dinamismo da página) -->
+    <script>
+        // Inicialização dos ícones Lucide
+        lucide.createIcons();
+
+        // Menu Mobile (Toggle)
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Toggle de Tema Claro / Escuro
+        const themeToggle = document.getElementById('theme-toggle');
+        const mobileThemeToggle = document.getElementById('mobile-theme-toggle');
+        const htmlElement = document.documentElement;
+
+        function toggleTheme() {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                htmlElement.classList.add('light');
+                document.body.classList.remove('bg-brand-darkBg', 'text-slate-100');
+                document.body.classList.add('bg-slate-50', 'text-slate-900');
+            } else {
+                htmlElement.classList.remove('light');
+                htmlElement.classList.add('dark');
+                document.body.classList.remove('bg-slate-50', 'text-slate-900');
+                document.body.classList.add('bg-brand-darkBg', 'text-slate-100');
+            }
+        }
+
+        themeToggle.addEventListener('click', toggleTheme);
+        mobileThemeToggle.addEventListener('click', toggleTheme);
+
+        // Accordion FAQ dinâmico
+        function toggleFaq(id) {
+            const answer = document.getElementById(`faq-ans-${id}`);
+            const icon = document.getElementById(`faq-icon-${id}`);
+
+            if (answer.classList.contains('hidden')) {
+                answer.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                answer.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Navegação por Abas (Tab Navigation da Programação)
+        function switchTab(dia) {
+            // Esconde todos os painéis
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            // Mostra o painel selecionado
+            document.getElementById(`panel-${dia}`).classList.remove('hidden');
+
+            // Reseta classes de estilo de todos os botões de tab
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn px-6 py-3 rounded-xl font-bold border border-brand-purple-900/50 hover:border-brand-purple-500 text-slate-300 transition-all text-sm bg-brand-purple-950/20";
+            });
+
+            // Adiciona destaque ao botão ativo
+            const activeBtn = document.getElementById(`btn-${dia}`);
+            activeBtn.className = "tab-btn px-6 py-3 rounded-xl font-bold border transition-all text-sm bg-brand-purple-600 text-white border-brand-purple-500 shadow-lg shadow-brand-purple-500/20";
+        }
+
+        // Simulação do Envio de Inscrição
+        function handleInscricao(event) {
+            event.preventDefault();
+            const form = document.getElementById('form-inscricao');
+            const toast = document.getElementById('toast');
+
+            // Animação de processamento simples antes de mostrar toast
+            const btn = form.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            btn.innerHTML = 'Processando...';
+
+            setTimeout(() => {
+                btn.innerHTML = 'Confirmar Inscrição Gratuita';
+                btn.disabled = false;
+                form.reset();
+                toast.classList.remove('hidden');
+                
+                // Fecha o toast após 4 segundos
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 4000);
+            }, 1200);
+        }
+
+        // Geração Dinâmica de Partículas/Águas-vivas em Segundo Plano
+        window.addEventListener('load', () => {
+            const jellyBg = document.getElementById('jelly-bg');
+            const totalParticles = 8;
+
+            for (let i = 0; i < totalParticles; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'bg-jelly-particle animate-float-slow';
+                
+                // Distribuição e tamanhos aleatórios
+                const size = Math.random() * 150 + 100; // de 100px a 250px
+                const top = Math.random() * 90; // de 0% a 90%
+                const left = Math.random() * 85; // de 0% a 85%
+                const delay = Math.random() * 5; // até 5s de delay para não subirem todas juntas
+                const duration = Math.random() * 10 + 12; // velocidade suave individual
+
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.top = `${top}%`;
+                particle.style.left = `${left}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+
+                jellyBg.appendChild(particle);
+            }
+        });
+    </script>
+</body>
+</html>
